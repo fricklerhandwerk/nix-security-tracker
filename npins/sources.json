@@ -9,9 +9,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "5e5b88a0c8e56f291a108c2fe9934054d9745b2e",
-      "url": "https://github.com/ryantm/agenix/archive/5e5b88a0c8e56f291a108c2fe9934054d9745b2e.tar.gz",
-      "hash": "sha256-8tKjSQajD3mUND1GaAuaWTcuyUpgcGsh5V+l4ibzC7U="
+      "revision": "60b6a60f2503f93d131b74c2f7f8600dc6ffbb28",
+      "url": "https://github.com/ryantm/agenix/archive/60b6a60f2503f93d131b74c2f7f8600dc6ffbb28.tar.gz",
+      "hash": "sha256-yPlK2RCDORlzdflKxIudPZ1fspEGTvHxrdUl54R1mOk="
     },
     "disko": {
       "type": "GitRelease",
@@ -31,9 +31,9 @@
     },
     "github-graphql-schema": {
       "type": "Url",
-      "url": "https://raw.githubusercontent.com/github/docs/c6f68e2527c324d52226d7de8bc49cf8e5c0e954/src/graphql/data/fpt/schema.docs.graphql",
+      "url": "https://raw.githubusercontent.com/github/docs/f1953a9d5123706a884e45555e4d3564ae3d5333/src/graphql/data/fpt/schema.docs.graphql",
       "unpack": false,
-      "hash": "sha256-DXHKaKTpUVmbLqVBqBzCWahDYI/CK46xcTodA1UbFJ4="
+      "hash": "sha256-wOqP8ZhAGbFFN2u6R2GfHOojap9mnKmTEHpzEKXnlsw="
     },
     "grafana-dashboard-node": {
       "type": "Url",
@@ -56,9 +56,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6f98093e40b4ccb54e8b0e8c65c6a63f49579a6a",
-      "url": "https://github.com/nixos/infra/archive/6f98093e40b4ccb54e8b0e8c65c6a63f49579a6a.tar.gz",
-      "hash": "sha256-coLNiEswkOafD5t8rhWouGnJwaKW/Gh4WFpfd2gebzY="
+      "revision": "a23917114aeeb71076232b233ab6cf77f18398df",
+      "url": "https://github.com/nixos/infra/archive/a23917114aeeb71076232b233ab6cf77f18398df.tar.gz",
+      "hash": "sha256-bYPt9dZKAnwhzh0HOuK0o05s1RgA3K/ybgm4HlRzKCU="
     },
     "nixos-logo": {
       "type": "Url",
@@ -70,8 +70,8 @@
       "type": "Channel",
       "name": "nixpkgs-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1106208.d357a2b54f0b/nixexprs.tar.xz",
-      "hash": "sha256-gh035dq/sQ/OwPltGyvjNl1zNWZgVnng2zug7xKqSu8="
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1132592.d9479961b0aa/nixexprs.tar.xz",
+      "hash": "sha256-5EFZaov0q2rc2+iyo6SZwY8qZcJ/TjB0v9i/UniJoZI="
     },
     "pre-commit-hooks": {
       "type": "Git",
@@ -82,9 +82,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "1ba1dbfe28738c9a71c266be6efa5b89e75491a9",
-      "url": "https://github.com/cachix/pre-commit-hooks.nix/archive/1ba1dbfe28738c9a71c266be6efa5b89e75491a9.tar.gz",
-      "hash": "sha256-VAhpCOmrun/KXimYfR8NM88bciKCui7CqHHhThSzgag="
+      "revision": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
+      "url": "https://github.com/cachix/pre-commit-hooks.nix/archive/26f3f17f0d64137a569aa30ad953a59ab6662be2.tar.gz",
+      "hash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk="
     }
   },
   "version": 8
