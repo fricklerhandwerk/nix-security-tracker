@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
       fileset = intersection (gitTracked ../.) ../frontend;
     };
 
-  npmDepsHash = "sha256-9ExvIdmlIFwHuzeCzEoFzT1azQ2j1t4o7HMTNyiwa0w=";
+  npmDepsHash = "sha256-xEoXrsLXJN3SS2pel4vpO2z5+ZGFlC/n71K1WqjbTg0=";
 
   # Biome is used by the build scripts (lint check before build)
   nativeBuildInputs = [ biome ];
