@@ -195,23 +195,23 @@ def _cluster_batch(
                 if key not in seen:
                     # Several packages may share the key; prefer the oldest, most likely curated one.
                     # `homepage=None` filters with `IS NULL`, so missing homepages match each other.
-                    existing = (
+                    pkg = (
                         Package.objects.filter(name=pname, homepage=homepage)
                         .order_by("pk")
                         .first()
                     )
-                    if existing is None:
-                        existing = Package.objects.create(
+                    if pkg is None:
+                        pkg = Package.objects.create(
                             name=pname, homepage=homepage, description=description
                         )
-                        created.add(existing.pk)
+                        created.add(pkg.pk)
                     elif update_packages:
-                        to_update[existing.pk].append(
+                        to_update[pkg.pk].append(
                             Package(
                                 name=pname, homepage=homepage, description=description
                             )
                         )
-                    seen[key] = existing
+                    seen[key] = pkg
                 pkg = seen[key]
             elif update_packages:
                 to_update[pkg.pk].append(
