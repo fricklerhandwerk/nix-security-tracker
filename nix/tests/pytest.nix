@@ -42,7 +42,7 @@ lib.genAttrs
       }
       ''
         mkdir nixpkgs metrics
-        pytest -p no:cacheprovider --postgresql-exec=${postgresql}/bin/pg_ctl --pyargs ${module-name}
+        pytest -c ${package.src}/pyproject.toml --rootdir . -p no:cacheprovider --postgresql-exec=${postgresql}/bin/pg_ctl --pyargs ${module-name} -v
         touch $out
       ''
   )
