@@ -168,13 +168,14 @@ def _cluster_batch(
             # since all drvs in a group share the same derivation_path.
             first = group[0]
 
-            pkg = next(
+            pkg = min(
                 (
                     attrpath_to_pkg[drv.attribute]
                     for drv in group
                     if drv.attribute in attrpath_to_pkg
                 ),
-                None,
+                key=lambda p: p.pk,
+                default=None,
             )
 
             pname, _ = parse_drv_name(first.name)

@@ -124,6 +124,24 @@ def test_drv_path_grouping(
     assert PackageAttrpath.objects.count() == 2
 
 
+def test_drv_path_group_joins_oldest_package(
+    make_drv: Callable[..., NixDerivation],
+    make_package: Callable[..., Package],
+) -> None:
+    """
+    Test derivations sharing a drv path whose attrpaths belong to different packages join the oldest of them.
+    """
+    oldest = make_package(name="foo", attrpath="fooAlias")
+    make_package(name="foo", attrpath="foo")
+    drv1 = make_drv(attribute="foo")
+    drv2 = make_drv(attribute="fooAlias")
+
+    cluster_packages(NixDerivation.objects.filter(pk__in=[drv1.pk, drv2.pk]))
+
+    assert PackageDerivation.objects.get(derivation=drv1).package == oldest
+    assert PackageDerivation.objects.get(derivation=drv2).package == oldest
+
+
 def test_same_homepage_different_pname_creates_new_package(
     make_drv: Callable[..., NixDerivation],
     make_package: Callable[..., Package],
