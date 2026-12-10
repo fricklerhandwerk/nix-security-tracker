@@ -12,6 +12,7 @@ from django.contrib.auth.models import Group, User
 from django.utils import timezone
 from knox.models import AuthToken
 from pytest_postgresql import factories
+from pytest_postgresql.executor import PostgreSQLExecutor
 
 from shared.cache_suggestions import cache_suggestion
 from shared.fetchers import make_metrics
@@ -51,7 +52,7 @@ postgresql_proc = factories.postgresql_proc()
 
 
 @pytest.fixture(scope="session")
-def django_db_modify_db_settings(postgresql_proc) -> None:
+def django_db_modify_db_settings(postgresql_proc: PostgreSQLExecutor) -> None:
     settings.DATABASES["default"].update(
         HOST=postgresql_proc.host,
         PORT=postgresql_proc.port,
