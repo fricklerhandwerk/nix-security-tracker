@@ -9,6 +9,7 @@
   settings,
   secrets,
   database-url,
+  select,
 }:
 let
   python = package.pythonModule.withPackages (_: [ package ] ++ package.passthru.nativeCheckInputs);
@@ -42,7 +43,9 @@ lib.genAttrs
       }
       ''
         mkdir nixpkgs metrics
-        pytest -c ${package.src}/pyproject.toml --rootdir . -p no:cacheprovider --postgresql-exec=${postgresql}/bin/pg_ctl --pyargs ${module-name} -v
+        pytest -c ${package.src}/pyproject.toml --rootdir . -p no:cacheprovider --postgresql-exec=${postgresql}/bin/pg_ctl --pyargs ${
+          lib.escapeShellArg (if select == null then module-name else "${module-name}.tests.${select}")
+        } -v
         touch $out
       ''
   )

@@ -7,6 +7,7 @@
     overlays = [ overlay ];
     inherit system;
   },
+  select ? null,
 }:
 rec {
   inherit pkgs;
@@ -132,6 +133,7 @@ rec {
     }
     // pkgs.callPackage ./nix/tests/pytest.nix {
       inherit (cfg) package settings secrets;
+      inherit select;
       database-url = cfg.env.DATABASE_URL;
       postgresql = server.services.postgresql.package;
     };
