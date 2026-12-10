@@ -173,7 +173,7 @@ pkgs.testers.runNixOSTest {
 
       with subtest("Check that evaluations succeed"):
           ${
-            # NOTE(@fricklerhandwerk): We do this at the end since it takes a while and would otherwise stall the Django tests.
+            # NOTE(@fricklerhandwerk): We do this at the end since it takes a while, and the evaluation runs in the background during the other checks.
             in-shell "wait_until_succeeds" ''
               from shared.models import (
                 NixChannel,
