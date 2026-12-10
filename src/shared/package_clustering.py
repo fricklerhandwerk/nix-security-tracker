@@ -104,7 +104,9 @@ def _cluster_batch(
     with transaction.atomic():
         # Serialize clustering globally: row locks only protect the selected derivations,
         # `xact=True` releases the lock when the transaction ends.
-        pglock.advisory("package-clustering", xact=True).acquire()
+        pglock.advisory(
+            "package-clustering", xact=True, side_effect=pglock.Raise
+        ).acquire()
 
         batch_pks = list(
             derivations.filter(
@@ -146,8 +148,12 @@ def _cluster_batch(
             .order_by("derivation_path")
         )
 
-        # NOTE(@fricklerhandwerk): Extracted query into procedure to instrument testing against race conditions.
-        attrpath_to_pkg = package_from_attrs(drvs)
+        attrpath_to_pkg = {
+            pa.attrpath: pa.package
+            for pa in PackageAttrpath.objects.filter(
+                attrpath__in=[drv.attribute for drv in drvs]
+            ).select_related("package")
+        }
 
         # Metadata of the derivations on the tracking branch, per package, to take maintainers from.
         maintainer_sources: dict[int, set[int]] = defaultdict(set)
@@ -277,15 +283,6 @@ def set_package_maintainers(maintainer_sources: dict[int, set[int]]) -> None:
         package_maintainer(package_id=pkg_id, nixmaintainer_id=maintainer_id)
         for pkg_id, maintainer_id in maintainers
     )
-
-
-def package_from_attrs(drvs: list[dict]) -> dict[str, Package]:
-    return {
-        pa.attrpath: pa.package
-        for pa in PackageAttrpath.objects.filter(
-            attrpath__in=[drv.attribute for drv in drvs]
-        ).select_related("package")
-    }
 
 
 def prefix_search_packages(query: str, limit: int) -> list[Package]:
