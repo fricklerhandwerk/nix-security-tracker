@@ -16,10 +16,6 @@ from shared.models.linkage import CVEDerivationClusterProposal
 
 logger = logging.getLogger(__name__)
 
-# The suggestions of a chunk stay locked until all of them are cached, and requests that write to one of them wait that long.
-CHUNK_SIZE = 100
-
-
 def cache_one_by_one(suggestions: Iterable[CVEDerivationClusterProposal]) -> int:
     failures = 0
     for suggestion in suggestions:
@@ -79,7 +75,9 @@ class Command(BaseCommand):
         start = time.time()
         # Suggestions locked by someone else while their chunk was cached.
         locked: list[CVEDerivationClusterProposal] = []
-        for chunk in batched(proposals, CHUNK_SIZE):
+        # The suggestions of a chunk stay locked until all of them are cached, and requests that write to one of them wait that long.
+        # Therefore we keep the chunk size small, to avoid individual cache access blocking too long.
+        for chunk in batched(proposals, 100):
             chunk_start = time.time()
             handled += len(chunk)
             try:
