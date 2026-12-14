@@ -20,6 +20,17 @@ logger = logging.getLogger(__name__)
 CHUNK_SIZE = 100
 
 
+def cache_one_by_one(suggestions: Iterable[CVEDerivationClusterProposal]) -> int:
+    failures = 0
+    for suggestion in suggestions:
+        try:
+            cache_suggestion(suggestion)
+        except Exception:
+            logger.exception(f"Failed to cache suggestion {suggestion.pk}")
+            failures += 1
+    return failures
+
+
 class Command(BaseCommand):
     help = "Regenerate cached suggestions"
 
@@ -62,36 +73,23 @@ class Command(BaseCommand):
                 f"({num_stale} stale, {num_missing} missing)"
             )
 
-        count = 0
+        handled = 0
         failures = 0
         slowest_chunk = 0.0
         start = time.time()
-
-        def cache_one_by_one(
-            suggestions: Iterable[CVEDerivationClusterProposal],
-        ) -> None:
-            nonlocal count, failures
-            for suggestion in suggestions:
-                try:
-                    cache_suggestion(suggestion)
-                    count += 1
-                except Exception:
-                    logger.exception(f"Failed to cache suggestion {suggestion.pk}")
-                    failures += 1
-
         # Suggestions locked by someone else while their chunk was cached.
         locked: list[CVEDerivationClusterProposal] = []
         for chunk in batched(proposals, CHUNK_SIZE):
             chunk_start = time.time()
+            handled += len(chunk)
             try:
-                left_out = cache_suggestions(chunk, skip_locked=True)
-                locked += left_out
-                count += len(chunk) - len(left_out)
+                locked += cache_suggestions(chunk, skip_locked=True)
             except Exception:
-                cache_one_by_one(chunk)
+                failures += cache_one_by_one(chunk)
             slowest_chunk = max(slowest_chunk, time.time() - chunk_start)
         # Waiting is safe here, since this holds no other suggestion lock meanwhile.
-        cache_one_by_one(locked)
+        failures += cache_one_by_one(locked)
+        count = handled - failures
         duration = time.time() - start
 
         registry = CollectorRegistry()
